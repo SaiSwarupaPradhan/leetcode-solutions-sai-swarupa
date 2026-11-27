@@ -1,0 +1,17 @@
+class Solution:
+    def countDays(self, days: int, meetings: List[List[int]]) -> int:
+        meetings.sort()
+        free_days=0
+        last_end=0
+        for start, end in meetings:
+            if(start>(last_end+1)):
+                free_days+=start-last_end-1
+            last_end=max(last_end,end)
+        if days>last_end:
+            free_days+=days-last_end
+        return free_days
+
+        
+
+
+        
